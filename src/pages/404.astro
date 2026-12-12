@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { copy } from '../data/site';
+---
+<Base title="Page not found | Aarohan Estates" description="The page you are looking for could not be found.">
+  <main class="mx-auto flex min-h-svh max-w-3xl flex-col items-start justify-center px-6 py-24 md:px-10">
+    <p class="eyebrow">{copy.notFound.eyebrow}</p>
+    <h1 class="mt-6 text-5xl md:text-7xl">{copy.notFound.title}</h1>
+    <p class="mt-6 max-w-xl text-lg text-muted">{copy.notFound.body}</p>
+    <a href="/" class="mt-10 rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-brass-dark">{copy.notFound.cta}</a>
+  </main>
+</Base>
