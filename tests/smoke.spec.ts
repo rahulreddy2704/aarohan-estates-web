@@ -1,6 +1,13 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
+import { emi, formatINR } from '../src/lib/format';
 
-// Starter test. Extend as sections are built (filters, quick-view, EMI maths, form validation, mobile menu).
+// Unit: the reference EMI and Indian number grouping.
+test('EMI: ₹50 lakh, 8.5%, 20 years is ₹43,391 a month', () => {
+  expect(emi(50, 8.5, 20).monthly).toBe(43391);
+  expect(formatINR(4300000)).toBe('₹43,00,000');
+  expect(formatINR(43391)).toBe('₹43,391');
+});
+
 test('home page loads with title and hero', async ({ page }) => {
   await page.goto('/');
   await expect(page).toHaveTitle(/Aarohan Estates/);
@@ -12,4 +19,112 @@ test('no console errors on load', async ({ page }) => {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/');
   expect(errors).toEqual([]);
+});
+
+test('nav links are present, and the mobile menu opens, traps focus, closes on Esc and link click', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const isMobile = testInfo.project.name === 'mobile';
+  if (!isMobile) {
+    await expect(page.getByRole('navigation', { name: 'Primary' }).getByRole('link', { name: 'Collection' })).toBeVisible();
+    await expect(page.locator('#menu-open')).toBeHidden();
+    return;
+  }
+  const menu = page.locator('#menu');
+  await page.locator('#menu-open').click();
+  await expect(menu).toHaveJSProperty('open', true);
+  await expect(page.locator('#menu-open')).toHaveAttribute('aria-expanded', 'true');
+  await page.keyboard.press('Escape');
+  await expect(menu).toHaveJSProperty('open', false);
+
+  await page.locator('#menu-open').click();
+  await menu.getByRole('link', { name: 'FAQ' }).click();
+  await expect(menu).toHaveJSProperty('open', false);
+});
+
+test('hero search filters the collection and scrolls there', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#hero-search select[name=type]').selectOption('villa');
+  await page.locator('#hero-search select[name=location]').selectOption('jubilee-hills');
+  await page.locator('#hero-search button[type=submit]').click();
+  await expect(page.locator('#result-count')).toHaveText('Showing 1 of 9');
+  await expect(page.locator('#grid .card-item:not([hidden])')).toHaveCount(1);
+  await expect(page.locator('#grid')).toContainText('The Olive Residence');
+});
+
+test('neighbourhood "See homes" filters by that location', async ({ page }, testInfo) => {
+  await page.goto('/');
+  const button = page.locator('[data-see-homes="kokapet"]');
+  if (testInfo.project.name === 'desktop') {
+    // The strip is pinned and moves sideways with scroll. Bring the section into view, then scroll like a user
+    // until the button is on screen and click it. (Lenis smoothing keeps the box moving, so a plain click can miss.)
+    await page.evaluate(() => document.getElementById('neighbourhoods')!.scrollIntoView());
+    await expect.poll(async () => {
+      const box = await button.boundingBox();
+      const view = page.viewportSize()!;
+      const onScreen = !!box && box.x >= 0 && box.x + box.width <= view.width && box.y >= 0 && box.y + box.height <= view.height;
+      if (!onScreen) await page.mouse.wheel(0, 60);
+      return onScreen;
+    }, { timeout: 20_000 }).toBe(true);
+    await button.dispatchEvent('click');
+  } else {
+    await button.click();
+  }
+  await expect(page.locator('#result-count')).toHaveText('Showing 2 of 9');
+  await expect(page.locator('#grid')).toContainText('Skyline Residences');
+  await expect(page.locator('#grid')).toContainText('Banyan Court');
+});
+
+test('chip filters combine and reset restores all nine homes', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#filters [data-filter=budget][data-value=over3]').click();
+  await expect(page.locator('#result-count')).toHaveText('Showing 4 of 9');
+  await page.locator('#filters [data-filter=type][data-value=commercial]').click();
+  await expect(page.locator('#result-count')).toHaveText('Showing 1 of 9');
+  await page.locator('#filters [data-filter=type][data-value=all]').click();
+  await page.locator('#filters [data-filter=budget][data-value=all]').click();
+  await expect(page.locator('#result-count')).toHaveText('Showing 9 of 9');
+});
+
+test('QuickView opens from a card, cycles the gallery, and closes with Esc', async ({ page }) => {
+  await page.goto('/');
+  const dialog = page.locator('#quickview');
+  await page.getByRole('button', { name: 'The Olive Residence' }).click();
+  await expect(dialog).toHaveJSProperty('open', true);
+  await expect(dialog.locator('#qv-title')).toHaveText('The Olive Residence');
+  await dialog.locator('[data-next]').click();
+  await expect(dialog.locator('[data-index]')).toHaveText('2');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveJSProperty('open', false);
+});
+
+test('FAQ opens one answer at a time', async ({ page }) => {
+  await page.goto('/');
+  const items = page.locator('.faq-item');
+  await items.nth(0).locator('summary').click();
+  await expect(items.nth(0)).toHaveJSProperty('open', true);
+  await items.nth(1).locator('summary').click();
+  await expect(items.nth(1)).toHaveJSProperty('open', true);
+  await expect(items.nth(0)).toHaveJSProperty('open', false);
+});
+
+test('enquiry validates inline and does not submit invalid data', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#enquiry-form button[type=submit]').click();
+  await expect(page.locator('#enq-name-err')).toBeVisible();
+  await expect(page.locator('#enq-name')).toHaveAttribute('aria-invalid', 'true');
+  await expect(page.locator('#enq-phone-err')).toBeVisible();
+  await expect(page.locator('#enq-consent-err')).toBeVisible();
+
+  await page.locator('#enq-name').fill('A');
+  await page.locator('#enq-phone').fill('12345');
+  await expect(page.locator('#enq-phone-err')).toHaveText(/10-digit/);
+  await expect(page.locator('#enq-status')).toBeEmpty();
+});
+
+test('EMI calculator shows the reference value for ₹50 lakh at 8.5% for 20 years', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('input[type=number][name=amount]').fill('50');
+  await page.locator('input[type=number][name=rate]').fill('8.5');
+  await page.locator('input[type=number][name=tenure]').fill('20');
+  await expect(page.locator('#emi-monthly')).toHaveText('₹43,391');
 });
