@@ -30,7 +30,7 @@ const labelFor = (k: string) => `emi-${k}`;
               step={f.step}
               value={f.value}
               aria-label={`${f.label} in ${f.unit}`}
-              class="w-28 rounded-input border border-ink/15 bg-ivory px-3 py-2 text-right text-base font-semibold tabular-nums"
+              class="h-11 w-28 rounded-input border border-ink/15 bg-ivory px-3 py-2 text-right text-base font-semibold tabular-nums"
             />
           </div>
           <input
@@ -41,7 +41,7 @@ const labelFor = (k: string) => `emi-${k}`;
             max={f.max}
             step={f.step}
             value={f.value}
-            class="w-full accent-brass-dark"
+            class="h-11 w-full accent-brass-dark"
           />
           <div class="flex justify-between text-xs text-muted tabular-nums"><span>{f.min}</span><span>{f.max}</span></div>
         </div>

@@ -26,9 +26,9 @@ const today = new Date().toISOString().slice(0, 10);
           <p class="mt-6 max-w-md text-lg text-stone">{copy.enquire.body}</p>
         </div>
         <ul class="space-y-4 text-base">
-          <li><a class="underline decoration-brass underline-offset-4 hover:text-brass" href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`} target="_blank" rel="noopener">WhatsApp us</a></li>
-          <li><a class="underline decoration-brass underline-offset-4 hover:text-brass" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
-          <li><a class="underline decoration-brass underline-offset-4 hover:text-brass" href={contact.mapsUrl} target="_blank" rel="noopener">{contact.address.join(', ')}</a></li>
+          <li><a class="inline-flex min-h-11 items-center underline decoration-brass underline-offset-4 hover:text-brass" href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`} target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><a class="inline-flex min-h-11 items-center underline decoration-brass underline-offset-4 hover:text-brass" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+          <li><a class="inline-flex min-h-11 items-center underline decoration-brass underline-offset-4 hover:text-brass" href={contact.mapsUrl} target="_blank" rel="noopener">{contact.address.join(', ')}</a></li>
           <li class="text-stone">{contact.hours.join(' · ')}</li>
         </ul>
       </div>
@@ -69,7 +69,7 @@ const today = new Date().toISOString().slice(0, 10);
             <textarea id="enq-message" name="message" rows="4" maxlength="500" class={field}></textarea>
           </div>
           <div class="sm:col-span-2">
-            <label class="flex items-start gap-3 text-sm">
+            <label class="flex min-h-11 items-start gap-3 text-sm">
               <input id="enq-consent" name="consent" type="checkbox" required class="mt-1 size-4 accent-brass-dark" />
               <span>{copy.enquire.consent}</span>
             </label>

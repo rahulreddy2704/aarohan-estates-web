@@ -36,20 +36,20 @@ const img = photo('hero-residence.jpg');
     <form id="hero-search" role="search" aria-label="Search homes" class="mt-12 grid gap-2 rounded-[2rem] border border-ivory/20 bg-ink/50 p-2 backdrop-blur-md sm:grid-cols-[1fr_1fr_1fr_auto] sm:rounded-full">
       <label class="flex flex-col gap-0.5 rounded-full px-5 py-2 hover:bg-ivory/5">
         <span class="text-xs font-semibold uppercase tracking-widest text-stone">Type</span>
-        <select name="type" class="bg-transparent text-base text-ivory focus-visible:outline-none">
+        <select name="type" class="min-h-11 bg-transparent text-base text-ivory focus-visible:outline-none">
           {typeOptions.map((o) => <option value={o.value} class="text-ink">{o.label}</option>)}
         </select>
       </label>
       <label class="flex flex-col gap-0.5 rounded-full px-5 py-2 hover:bg-ivory/5">
         <span class="text-xs font-semibold uppercase tracking-widest text-stone">Location</span>
-        <select name="location" class="bg-transparent text-base text-ivory focus-visible:outline-none">
+        <select name="location" class="min-h-11 bg-transparent text-base text-ivory focus-visible:outline-none">
           <option value="all" class="text-ink">All of Hyderabad</option>
           {locationOptions.map((o) => <option value={o.value} class="text-ink">{o.label}</option>)}
         </select>
       </label>
       <label class="flex flex-col gap-0.5 rounded-full px-5 py-2 hover:bg-ivory/5">
         <span class="text-xs font-semibold uppercase tracking-widest text-stone">Budget</span>
-        <select name="budget" class="bg-transparent text-base text-ivory focus-visible:outline-none">
+        <select name="budget" class="min-h-11 bg-transparent text-base text-ivory focus-visible:outline-none">
           {budgetOptions.map((o) => <option value={o.value} class="text-ink">{o.label}</option>)}
         </select>
       </label>

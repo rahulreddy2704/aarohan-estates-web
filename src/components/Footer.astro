@@ -13,8 +13,8 @@ const year = new Date().getFullYear();
       <nav aria-label="Footer">
         <p class="eyebrow !text-stone">Explore</p>
         <ul class="mt-4 space-y-2 text-base">
-          {nav.map((n) => <li><a href={n.href} class="rounded-md hover:text-brass">{n.label}</a></li>)}
-          <li><a href="#enquire" class="rounded-md hover:text-brass">Book a site visit</a></li>
+          {nav.map((n) => <li><a href={n.href} class="inline-flex min-h-11 items-center rounded-md hover:text-brass">{n.label}</a></li>)}
+          <li><a href="#enquire" class="inline-flex min-h-11 items-center rounded-md hover:text-brass">Book a site visit</a></li>
         </ul>
       </nav>
 
@@ -22,8 +22,8 @@ const year = new Date().getFullYear();
         <p class="eyebrow !text-stone">Visit</p>
         <address class="mt-4 space-y-1 not-italic text-base">
           {contact.address.map((line) => <p>{line}</p>)}
-          <p class="pt-2"><a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="hover:text-brass">{contact.phone}</a></p>
-          <p><a href={`mailto:${contact.email}`} class="hover:text-brass">{contact.email}</a></p>
+          <p class="pt-2"><a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="inline-flex min-h-11 items-center hover:text-brass">{contact.phone}</a></p>
+          <p><a href={`mailto:${contact.email}`} class="inline-flex min-h-11 items-center hover:text-brass">{contact.email}</a></p>
         </address>
       </div>
 
@@ -32,7 +32,7 @@ const year = new Date().getFullYear();
         <p class="mt-4 text-sm text-stone">{brand.conceptNote}</p>
         <p class="mt-6 text-sm">
           {copy.footer.credit}{' '}
-          <a href={brand.agency.url} target="_blank" rel="noopener" class="font-semibold underline decoration-brass underline-offset-4 hover:text-brass">{brand.agency.name}</a>
+          <a href={brand.agency.url} target="_blank" rel="noopener" class="inline-flex min-h-11 items-center font-semibold underline decoration-brass underline-offset-4 hover:text-brass">{brand.agency.name}</a>
         </p>
       </div>
     </div>

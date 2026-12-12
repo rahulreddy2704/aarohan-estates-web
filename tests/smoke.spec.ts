@@ -156,3 +156,31 @@ test('enquiry "Interested in" defaults to General enquiry; Book a visit preselec
   await expect(page.locator('#quickview')).toHaveJSProperty('open', false);
   await expect(interest).toHaveValue('The Olive Residence');
 });
+
+test('mobile tap targets are at least 44px tall', async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== 'mobile', 'tap-target sizes are checked on the phone project');
+  await page.goto('/');
+  const groups = [
+    '#menu-open',
+    '#hero-search select',
+    '#filters [data-filter]',
+    '[data-see-homes]',
+    '#emi-controls input',
+    '[data-pause]',
+    '#enquire a[href]',
+    '#enquiry-form label:has(#enq-consent)',
+    'footer a[href]',
+  ];
+  const short: string[] = [];
+  for (const sel of groups) {
+    const items = page.locator(sel);
+    const n = await items.count();
+    for (let i = 0; i < n; i++) {
+      const el = items.nth(i);
+      if (!(await el.isVisible())) continue;
+      const box = await el.boundingBox();
+      if (box && box.height < 44) short.push(`${sel} #${i} ${Math.round(box.height)}px`);
+    }
+  }
+  expect(short).toEqual([]);
+});
