@@ -1,0 +1,137 @@
+---
+// QuickView: one <dialog>, one <template> per listing. Esc closes natively; scroll is locked while open.
+import { Image } from 'astro:assets';
+import type { Listing } from '../data/site';
+import { contact, copy } from '../data/site';
+import { photo } from '../lib/images';
+
+interface Props { listings: Listing[] }
+const { listings } = Astro.props;
+const btn = 'inline-flex items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition-colors';
+---
+<dialog
+  id="quickview"
+  aria-labelledby="qv-title"
+  data-wa-number={contact.whatsapp}
+  data-wa-text={contact.whatsappText}
+  class="m-auto max-h-[90dvh] w-[min(100%-2rem,70rem)] overflow-y-auto rounded-panel bg-ivory p-0 text-ink backdrop:bg-ink/60"
+>
+  <div class="relative">
+    <button type="button" data-close class="absolute right-4 top-4 z-10 rounded-full bg-ivory/95 px-4 py-2 text-sm font-semibold shadow-sm">Close</button>
+    <div id="qv-body"></div>
+  </div>
+</dialog>
+
+{listings.map((l) => {
+  const slides = [l.image, ...l.gallery].map((f) => photo(f));
+  const specs = [
+    ['Type', l.type[0].toUpperCase() + l.type.slice(1)],
+    ['Bedrooms', l.bhk ? `${l.bhk} BHK` : 'Commercial'],
+    ['Bathrooms', l.baths ? String(l.baths) : '—'],
+    ['Carpet area', `${l.areaSqft.toLocaleString('en-IN')} sq.ft`],
+    ['Status', l.status],
+  ];
+  return (
+    <template data-qv={l.slug}>
+      <div class="grid md:grid-cols-[1.25fr_1fr]">
+        <div class="relative bg-stone" data-carousel>
+          <div class="relative aspect-[4/3] overflow-hidden md:h-full md:aspect-auto md:min-h-[28rem]">
+            {slides.map((s, i) => (
+              <Image src={s.src} alt={s.alt} widths={[800, 1200]} sizes="(min-width: 768px) 55vw, 100vw" data-slide hidden={i !== 0} class="absolute inset-0 h-full w-full object-cover" />
+            ))}
+          </div>
+          {slides.length > 1 && (
+            <div class="absolute inset-x-0 bottom-4 flex items-center justify-between px-4">
+              <button type="button" data-prev aria-label="Previous photo" class="grid size-11 place-items-center rounded-full bg-ivory/95 text-lg shadow-sm">←</button>
+              <p class="rounded-full bg-ink/70 px-3 py-1 text-xs text-ivory" aria-live="polite"><span data-index>1</span> / {slides.length}</p>
+              <button type="button" data-next aria-label="Next photo" class="grid size-11 place-items-center rounded-full bg-ivory/95 text-lg shadow-sm">→</button>
+            </div>
+          )}
+        </div>
+
+        <div class="flex flex-col gap-6 p-7 md:p-10">
+          <div>
+            <p class="text-sm text-muted">{l.location}</p>
+            <h2 id="qv-title" class="mt-2 text-4xl leading-tight">{l.name}</h2>
+          </div>
+          <div>
+            <p class="font-display text-4xl">{l.priceLabel}</p>
+            <p class="text-xs text-brass-dark">{copy.collection.illustrativePrice}</p>
+          </div>
+          <dl class="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-ink/10 py-5 text-sm">
+            {specs.map(([k, v]) => (
+              <div><dt class="text-muted">{k}</dt><dd class="mt-0.5 font-semibold">{v}</dd></div>
+            ))}
+          </dl>
+          <ul class="space-y-2 text-base">
+            {l.highlights.map((h) => <li class="flex gap-3"><span aria-hidden="true" class="mt-2 size-1.5 shrink-0 rounded-full bg-brass" />{h}</li>)}
+          </ul>
+          <div class="mt-auto flex flex-wrap gap-3 pt-2">
+            <a data-wa href="#" target="_blank" rel="noopener" class={`${btn} bg-ink text-ivory hover:bg-brass-dark`}>{copy.collection.whatsapp}</a>
+            <button type="button" data-book class={`${btn} border border-ink/20 hover:border-ink`}>{copy.collection.book}</button>
+          </div>
+        </div>
+      </div>
+    </template>
+  );
+})}
+
+<script>
+  import { publishInterest } from '../lib/collection';
+  import { lockScroll, unlockScroll } from '../lib/dom';
+
+  const dialog = document.getElementById('quickview') as HTMLDialogElement;
+  const body = document.getElementById('qv-body')!;
+  let trigger: HTMLElement | null = null;
+
+  function wire() {
+    const root = body.querySelector<HTMLElement>('[data-carousel]');
+    if (root) {
+      const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+      const counter = root.querySelector('[data-index]');
+      let i = 0;
+      const show = (n: number) => {
+        i = (n + slides.length) % slides.length;
+        slides.forEach((s, k) => (s.hidden = k !== i));
+        if (counter) counter.textContent = String(i + 1);
+      };
+      root.querySelector('[data-prev]')?.addEventListener('click', () => show(i - 1));
+      root.querySelector('[data-next]')?.addEventListener('click', () => show(i + 1));
+    }
+
+    const wa = body.querySelector<HTMLAnchorElement>('[data-wa]');
+    const title = body.querySelector('#qv-title')?.textContent ?? '';
+    const text = `${dialog.dataset.waText} I'm interested in ${title}.`;
+    if (wa) wa.href = `https://wa.me/${dialog.dataset.waNumber}?text=${encodeURIComponent(text)}`;
+
+    body.querySelector('[data-book]')?.addEventListener('click', () => {
+      publishInterest(title);
+      dialog.close();
+      document.getElementById('enquire')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
+  function open(slug: string, from: HTMLElement) {
+    const tpl = document.querySelector<HTMLTemplateElement>(`template[data-qv="${slug}"]`);
+    if (!tpl) return;
+    trigger = from;
+    body.replaceChildren(tpl.content.cloneNode(true));
+    wire();
+    lockScroll();
+    dialog.showModal();
+  }
+
+  document.addEventListener('click', (e) => {
+    const target = e.target as HTMLElement;
+    const opener = target.closest<HTMLElement>('[data-open]');
+    if (opener) return open(opener.dataset.open!, opener);
+    if (target.closest('[data-close]')) dialog.close();
+    if (target === dialog) dialog.close(); // click on backdrop
+  });
+
+  dialog.addEventListener('close', () => {
+    unlockScroll();
+    trigger?.focus({ preventScroll: true });
+    trigger = null;
+  });
+</script>

@@ -38,6 +38,21 @@ export const hero = {
   secondaryCta: { label: 'Book a site visit', href: '#enquire' },
 };
 
+// Section headings and microcopy. Components read these; nothing is typed into markup.
+export const copy = {
+  statement: { eyebrow: '001 • Who we are', note: 'Figures are illustrative.' },
+  collection: {
+    eyebrow: '002 • The collection',
+    title: 'Homes worth a closer look',
+    emptyTitle: 'No homes match these filters yet.',
+    reset: 'Reset filters',
+    illustrativePrice: 'Illustrative price',
+    whatsapp: 'Enquire on WhatsApp',
+    book: 'Book a visit',
+    viewAll: 'Showing {n} of {total}',
+  },
+};
+
 export const statement =
   'We help families, professionals and investors find property in Hyderabad with local insight, careful curation and straightforward advice, so every decision feels considered.';
 

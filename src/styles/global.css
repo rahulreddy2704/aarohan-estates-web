@@ -41,6 +41,13 @@
 
 section[id] { scroll-margin-top: 6rem; }
 
+/* Listing filter: cards fade and scale out before they are hidden. */
+.card-item { transition: opacity 0.42s var(--ease-out-expo), transform 0.42s var(--ease-out-expo); }
+.card-item.is-out { opacity: 0; transform: scale(0.96); }
+
+/* Numbered section eyebrow, e.g. "001 • Who we are". Brass-dark keeps AA contrast on ivory. */
+.eyebrow { font-size: 0.75rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-brass-dark); }
+
 /* Lenis smooth scroll */
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }

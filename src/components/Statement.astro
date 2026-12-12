@@ -1,0 +1,20 @@
+---
+// 001 • Who we are: word-by-word statement reveal (motion.ts) and counter cards.
+import { statement, stats, copy } from '../data/site';
+---
+<section id="about" class="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-44">
+  <p class="eyebrow">{copy.statement.eyebrow}</p>
+  <p data-reveal-words class="mt-8 max-w-5xl font-display text-[clamp(2rem,4.6vw,4.25rem)] leading-[1.12] tracking-[-0.02em]">{statement}</p>
+
+  <ul class="mt-20 grid gap-5 md:grid-cols-3">
+    {stats.map((s) => (
+      <li data-reveal class="rounded-card bg-stone p-8 md:p-10">
+        <p class="font-display text-6xl leading-none md:text-7xl">
+          <span data-count={s.value}>{s.value}</span>{s.suffix}
+        </p>
+        <p class="mt-4 text-base text-muted">{s.label}</p>
+      </li>
+    ))}
+  </ul>
+  <p class="mt-6 text-sm text-muted">{copy.statement.note}</p>
+</section>
