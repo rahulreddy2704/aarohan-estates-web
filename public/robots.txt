@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://aarohan-estates.vercel.app/sitemap-index.xml
