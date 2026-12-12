@@ -40,13 +40,21 @@ Then open Claude Code and paste **Prompt 1** from `PROMPT.md`.
 
 ## 3. Publish to GitHub
 
-The repo is already initialised with its history. To create the GitHub repo and push:
+The repo already exists at https://github.com/rahulreddy2704/aarohan-estates-web, with `main` as its only branch. To clone it on a new machine:
 
 ```powershell
-gh repo create RahulReddy2704/aarohan-estates-web --public --source . --remote origin --push
+git clone https://github.com/rahulreddy2704/aarohan-estates-web.git
+cd aarohan-estates-web
+npm install
 ```
 
-(No `gh`? Create an empty repo on github.com, then `git remote add origin <url>` and `git push -u origin main`.)
+To push changes:
+
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push origin main
+```
 
 **Make the repo public** unless the client's Vercel account is on the Pro plan. See the next section.
 
