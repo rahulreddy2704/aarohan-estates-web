@@ -184,3 +184,21 @@ test('mobile tap targets are at least 44px tall', async ({ page }, testInfo) => 
   }
   expect(short).toEqual([]);
 });
+
+test('hero headline is fully readable within a second of load and never clipped', async ({ page }) => {
+  await page.goto('/');
+  await page.waitForTimeout(1000);
+  const lines = page.locator('h1 .rise');
+  await expect(lines).toHaveCount(2);
+  for (let i = 0; i < 2; i++) {
+    await expect(lines.nth(i)).toHaveCSS('opacity', '1');
+  }
+  const clipped = await page.evaluate(() => {
+    const h1 = document.querySelector('h1')!;
+    for (let el: HTMLElement | null = h1; el; el = el.parentElement) {
+      if (getComputedStyle(el).overflow.includes('hidden') && el.tagName !== 'BODY' && el.tagName !== 'HTML' && el.tagName !== 'SECTION') return el.tagName;
+    }
+    return null;
+  });
+  expect(clipped).toBeNull();
+});
