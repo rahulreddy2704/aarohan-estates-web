@@ -12,7 +12,7 @@ import { faqs, copy } from '../data/site';
         <summary class="flex cursor-pointer list-none items-center gap-6 py-7 text-left focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
           <span class="font-display text-lg tabular-nums text-brass-dark" aria-hidden="true">{String(i + 1).padStart(3, '0')}</span>
           <span class="flex-1 font-display text-2xl leading-tight md:text-3xl">{f.q}</span>
-          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 text-xl transition-transform duration-500 ease-out-expo group-open:rotate-45">+</span>
+          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 text-xl text-ink transition-transform duration-500 ease-out-expo group-open:rotate-45">+</span>
         </summary>
         <div class="faq-body pb-8 pl-[4.5rem] pr-14 text-base leading-relaxed text-muted md:text-lg">{f.a}</div>
       </details>
