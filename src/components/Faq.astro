@@ -1,0 +1,36 @@
+---
+// 008 • Questions: numbered accordion on <details>. One open at a time, content eases open.
+import { faqs, copy } from '../data/site';
+---
+<section id="faq" class="mx-auto max-w-5xl px-6 pt-32 md:px-10 md:pt-44">
+  <p class="eyebrow">{copy.faq.eyebrow}</p>
+  <h2 class="mt-4 text-5xl md:text-6xl">{copy.faq.title}</h2>
+
+  <div class="mt-14 divide-y divide-ink/10 border-y border-ink/10">
+    {faqs.map((f, i) => (
+      <details class="faq-item group" name="faq">
+        <summary class="flex cursor-pointer list-none items-center gap-6 py-7 text-left focus-visible:outline-offset-4 [&::-webkit-details-marker]:hidden">
+          <span class="font-display text-lg tabular-nums text-brass-dark" aria-hidden="true">{String(i + 1).padStart(3, '0')}</span>
+          <span class="flex-1 font-display text-2xl leading-tight md:text-3xl">{f.q}</span>
+          <span aria-hidden="true" class="grid size-10 shrink-0 place-items-center rounded-full border border-ink/15 text-xl transition-transform duration-500 ease-out-expo group-open:rotate-45">+</span>
+        </summary>
+        <div class="faq-body pb-8 pl-[4.5rem] pr-14 text-base leading-relaxed text-muted md:text-lg">{f.a}</div>
+      </details>
+    ))}
+  </div>
+</section>
+
+<script>
+  // Native <details name="faq"> already closes siblings in modern browsers.
+  // This adds the height ease when an answer opens, and keeps reduced-motion users on instant changes.
+  import { gsap } from 'gsap';
+  import { reducedMotion } from '../lib/dom';
+
+  document.querySelectorAll<HTMLDetailsElement>('.faq-item').forEach((item) => {
+    item.addEventListener('toggle', () => {
+      if (!item.open || reducedMotion()) return;
+      const body = item.querySelector<HTMLElement>('.faq-body')!;
+      gsap.from(body, { height: 0, opacity: 0, duration: 0.5, ease: 'expo.out', clearProps: 'height,opacity' });
+    });
+  });
+</script>

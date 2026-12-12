@@ -1,0 +1,48 @@
+---
+// 005 • How it works: four numbered steps. A brass line draws across them as you scroll.
+import { process, copy } from '../data/site';
+---
+<section id="process" class="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-44">
+  <p class="eyebrow">{copy.process.eyebrow}</p>
+  <h2 class="mt-4 max-w-3xl text-5xl md:text-6xl">{copy.process.title}</h2>
+
+  <div class="relative mt-16">
+    <!-- Full line by default; script animates it from 0 only when motion is allowed. -->
+    <div class="process-line absolute left-0 top-4 hidden h-px w-full origin-left bg-brass md:block" aria-hidden="true"></div>
+    <ol class="grid gap-12 md:grid-cols-4 md:gap-8">
+      {process.map((p) => (
+        <li class="process-step relative flex flex-col">
+          <span class="relative z-10 grid size-9 place-items-center rounded-full bg-ivory font-display text-lg text-brass-dark ring-1 ring-brass md:bg-ivory">{p.step}</span>
+          <h3 class="mt-8 font-display text-3xl leading-tight">{p.title}</h3>
+          <p class="mt-4 text-base text-muted">{p.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.getElementById('process')!;
+  const line = section.querySelector<HTMLElement>('.process-line')!;
+  const steps = section.querySelectorAll<HTMLElement>('.process-step');
+
+  gsap.matchMedia().add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+    gsap.fromTo(line, { scaleX: 0 }, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: { trigger: section, start: 'top 70%', end: 'bottom 60%', scrub: true },
+    });
+    gsap.from(steps, {
+      opacity: 0,
+      y: 24,
+      stagger: 0.15,
+      duration: 0.8,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: section, start: 'top 65%' },
+    });
+  });
+</script>

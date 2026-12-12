@@ -1,0 +1,81 @@
+---
+// 007 • Client stories: quote carousel. Labelled as illustrative; auto-advance can be paused by button, hover or focus.
+import { testimonials, copy } from '../data/site';
+---
+<section id="stories" class="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-44">
+  <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <div>
+      <p class="eyebrow">{copy.testimonials.eyebrow}</p>
+      <h2 class="mt-4 text-5xl md:text-6xl">{copy.testimonials.title}</h2>
+    </div>
+    <span class="w-fit rounded-full border border-brass-dark/40 px-4 py-1.5 text-xs font-semibold text-brass-dark">{copy.testimonials.label}</span>
+  </div>
+
+  <div id="quotes" role="region" aria-roledescription="carousel" aria-label={copy.testimonials.title} class="mt-14 rounded-panel bg-stone p-8 md:p-16">
+    <ol class="grid">
+      {testimonials.map((t, i) => (
+        <li role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`} data-slide hidden={i !== 0} class="col-start-1 row-start-1 [&:not([hidden])]:animate-[fade-in_0.7s_var(--ease-out-expo)]">
+          <blockquote>
+            <p class="font-display text-3xl leading-snug md:text-5xl md:leading-[1.15]">“{t.quote}”</p>
+          </blockquote>
+          <p class="mt-10 text-base"><span class="font-semibold">{t.name}</span> <span class="text-muted">· {t.role}</span></p>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-12 flex flex-wrap items-center justify-between gap-4">
+      <p class="text-sm text-muted tabular-nums" aria-live="off"><span id="quote-index">1</span> / {testimonials.length}</p>
+      <div class="flex items-center gap-2">
+        <button type="button" data-pause aria-pressed="false" class="rounded-full border border-ink/20 px-4 py-2.5 text-sm font-semibold hover:border-ink">Pause</button>
+        <button type="button" data-prev aria-label="Previous story" class="grid size-11 place-items-center rounded-full border border-ink/20 hover:border-ink">←</button>
+        <button type="button" data-next aria-label="Next story" class="grid size-11 place-items-center rounded-full bg-ink text-ivory hover:bg-brass-dark">→</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { reducedMotion } from '../lib/dom';
+
+  const root = document.getElementById('quotes')!;
+  const slides = Array.from(root.querySelectorAll<HTMLElement>('[data-slide]'));
+  const indexEl = document.getElementById('quote-index')!;
+  const pauseBtn = root.querySelector<HTMLButtonElement>('[data-pause]')!;
+  const INTERVAL = 7000;
+
+  let index = 0;
+  let userPaused = reducedMotion(); // reduced motion starts paused
+  let hovering = false;
+  let focusWithin = false;
+  let timer: number | undefined;
+
+  function show(n: number) {
+    index = (n + slides.length) % slides.length;
+    slides.forEach((s, k) => (s.hidden = k !== index));
+    indexEl.textContent = String(index + 1);
+  }
+
+  const isPaused = () => userPaused || hovering || focusWithin;
+
+  function schedule() {
+    window.clearInterval(timer);
+    timer = window.setInterval(() => { if (!isPaused()) show(index + 1); }, INTERVAL);
+  }
+
+  function setUserPaused(p: boolean) {
+    userPaused = p;
+    pauseBtn.textContent = p ? 'Play' : 'Pause';
+    pauseBtn.setAttribute('aria-pressed', String(p));
+  }
+
+  root.querySelector('[data-prev]')!.addEventListener('click', () => { show(index - 1); schedule(); });
+  root.querySelector('[data-next]')!.addEventListener('click', () => { show(index + 1); schedule(); });
+  pauseBtn.addEventListener('click', () => setUserPaused(!userPaused));
+  root.addEventListener('mouseenter', () => (hovering = true));
+  root.addEventListener('mouseleave', () => (hovering = false));
+  root.addEventListener('focusin', () => (focusWithin = true));
+  root.addEventListener('focusout', (e) => { if (!root.contains((e as FocusEvent).relatedTarget as Node)) focusWithin = false; });
+
+  setUserPaused(userPaused);
+  schedule();
+</script>

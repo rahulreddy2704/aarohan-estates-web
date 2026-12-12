@@ -51,6 +51,24 @@ export const copy = {
     book: 'Book a visit',
     viewAll: 'Showing {n} of {total}',
   },
+  services: { eyebrow: '003 • What we do', title: 'Support at every step of the deal' },
+  neighbourhoods: { eyebrow: '004 • Neighbourhoods', title: 'Where you could live', seeHomes: 'See homes' },
+  process: { eyebrow: '005 • How it works', title: 'Four steps from first call to keys' },
+  emi: { eyebrow: '006 • Plan your budget', title: 'Work out the monthly commitment', note: 'Indicative only. Actual EMI depends on your lender.' },
+  testimonials: { eyebrow: '007 • Client stories', title: 'What clients say', label: 'Illustrative client stories' },
+  faq: { eyebrow: '008 • Questions', title: 'Questions, answered' },
+  enquire: {
+    eyebrow: '009 • Enquire',
+    title: 'Tell us what you are looking for',
+    body: 'Share a few details and a member of the team will reply within one working day. Or message us directly on WhatsApp.',
+    consent: 'I agree that Aarohan Estates may contact me about this enquiry.',
+    success: 'Thank you. We have your details and will be in touch shortly.',
+    whatsappOpened: 'WhatsApp has opened with your details. Press send there to start the conversation.',
+    error: 'Something went wrong sending your enquiry. Please try WhatsApp or call us instead.',
+    sending: 'Sending…',
+    submit: 'Send enquiry',
+  },
+  footer: { credit: 'Website by', tagline: 'Concept project. Every listing, price, quote and figure on this site is illustrative.' },
 };
 
 export const statement =

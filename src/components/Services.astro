@@ -1,0 +1,27 @@
+---
+// 003 • What we do: bento grid. Two large cards on the first row, three small on the second.
+import { services, copy } from '../data/site';
+
+const large = services.filter((s) => s.size === 'lg');
+const small = services.filter((s) => s.size === 'sm');
+const card = 'group flex flex-col justify-between rounded-card bg-stone p-8 transition-transform duration-500 ease-out-expo hover:-translate-y-1 md:p-10';
+---
+<section id="services" class="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-44">
+  <p class="eyebrow">{copy.services.eyebrow}</p>
+  <h2 class="mt-4 max-w-3xl text-5xl md:text-6xl">{copy.services.title}</h2>
+
+  <ul class="mt-14 grid gap-5 md:grid-cols-6">
+    {large.map((s) => (
+      <li class={`${card} min-h-72 bg-ink text-ivory md:col-span-3`}>
+        <h3 class="font-display text-5xl">{s.title}</h3>
+        <p class="mt-10 max-w-md text-lg text-stone">{s.body}</p>
+      </li>
+    ))}
+    {small.map((s) => (
+      <li class={`${card} min-h-60 md:col-span-2`}>
+        <h3 class="font-display text-4xl">{s.title}</h3>
+        <p class="mt-10 text-base text-muted">{s.body}</p>
+      </li>
+    ))}
+  </ul>
+</section>

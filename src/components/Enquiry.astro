@@ -1,0 +1,197 @@
+---
+// 009 • Enquire: split panel over cta-dusk.jpg. Form posts to PUBLIC_FORM_ENDPOINT if set,
+// otherwise opens WhatsApp with the details. Validation is client-side and shown inline.
+import { Image } from 'astro:assets';
+import { contact, copy, listings, brand } from '../data/site';
+import { photo } from '../lib/images';
+
+const img = photo('cta-dusk.jpg');
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+const interests = [...listings.map((l) => l.name), 'Not sure yet'];
+const field = 'mt-2 w-full rounded-input border border-ink/15 bg-ivory px-4 py-3 text-base text-ink placeholder:text-muted/70 aria-[invalid=true]:border-danger';
+const err = 'mt-1.5 hidden text-sm text-danger';
+const today = new Date().toISOString().slice(0, 10);
+---
+<section id="enquire" class="mx-auto max-w-7xl px-6 pt-32 md:px-10 md:pt-44">
+  <div class="relative isolate overflow-hidden rounded-panel bg-ink text-ivory">
+    <Image src={img.src} alt={img.alt} widths={[800, 1200, 2000]} sizes="(min-width: 1280px) 1280px, 100vw" class="absolute inset-0 -z-10 h-full w-full object-cover opacity-60" />
+    <div class="absolute inset-0 -z-10 bg-linear-to-r from-ink via-ink/70 to-ink/30" aria-hidden="true"></div>
+
+    <div class="grid gap-12 p-8 md:p-14 lg:grid-cols-[1fr_1.05fr] lg:gap-16">
+      <div class="flex flex-col justify-between gap-10">
+        <div>
+          <p class="eyebrow !text-stone">{copy.enquire.eyebrow}</p>
+          <h2 class="mt-4 text-5xl leading-[1.02] md:text-6xl">{copy.enquire.title}</h2>
+          <p class="mt-6 max-w-md text-lg text-stone">{copy.enquire.body}</p>
+        </div>
+        <ul class="space-y-4 text-base">
+          <li><a class="underline decoration-brass underline-offset-4 hover:text-brass" href={`https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`} target="_blank" rel="noopener">WhatsApp us</a></li>
+          <li><a class="underline decoration-brass underline-offset-4 hover:text-brass" href={`tel:${contact.phone.replace(/\s/g, '')}`}>{contact.phone}</a></li>
+          <li><a class="underline decoration-brass underline-offset-4 hover:text-brass" href={contact.mapsUrl} target="_blank" rel="noopener">{contact.address.join(', ')}</a></li>
+          <li class="text-stone">{contact.hours.join(' · ')}</li>
+        </ul>
+      </div>
+
+      <div class="rounded-card bg-ivory p-7 text-ink md:p-9">
+        <form id="enquiry-form" novalidate data-endpoint={endpoint} data-wa-number={contact.whatsapp} data-brand={brand.name} class="grid gap-5 sm:grid-cols-2">
+          <div class="sm:col-span-1">
+            <label for="enq-name" class="text-sm font-semibold">Full name</label>
+            <input id="enq-name" name="name" autocomplete="name" required class={field} />
+            <p id="enq-name-err" class={err}></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="enq-phone" class="text-sm font-semibold">Mobile number</label>
+            <div class="flex">
+              <span class="mt-2 grid place-items-center rounded-l-input border border-r-0 border-ink/15 bg-stone px-3 text-sm font-semibold">+91</span>
+              <input id="enq-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" maxlength="14" required class="mt-2 w-full rounded-r-input border border-ink/15 bg-ivory px-4 py-3 text-base aria-[invalid=true]:border-danger" />
+            </div>
+            <p id="enq-phone-err" class={err}></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="enq-email" class="text-sm font-semibold">Email <span class="font-normal text-muted">(optional)</span></label>
+            <input id="enq-email" name="email" type="email" autocomplete="email" class={field} />
+            <p id="enq-email-err" class={err}></p>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="enq-interest" class="text-sm font-semibold">Interested in</label>
+            <select id="enq-interest" name="interest" class={field}>
+              {interests.map((n) => <option value={n}>{n}</option>)}
+            </select>
+          </div>
+          <div class="sm:col-span-1">
+            <label for="enq-date" class="text-sm font-semibold">Preferred visit date <span class="font-normal text-muted">(optional)</span></label>
+            <input id="enq-date" name="visitDate" type="date" min={today} class={field} />
+            <p id="enq-date-err" class={err}></p>
+          </div>
+          <div class="sm:col-span-2">
+            <label for="enq-message" class="text-sm font-semibold">Message <span class="font-normal text-muted">(optional)</span></label>
+            <textarea id="enq-message" name="message" rows="4" maxlength="500" class={field}></textarea>
+          </div>
+          <div class="sm:col-span-2">
+            <label class="flex items-start gap-3 text-sm">
+              <input id="enq-consent" name="consent" type="checkbox" required class="mt-1 size-4 accent-brass-dark" />
+              <span>{copy.enquire.consent}</span>
+            </label>
+            <p id="enq-consent-err" class={err}></p>
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+            <button type="submit" class="rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-brass-dark disabled:opacity-60">{copy.enquire.submit}</button>
+            <p id="enq-status" role="status" aria-live="polite" class="text-sm text-ink-soft"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { INTEREST_EVENT } from '../lib/collection';
+  import { copy } from '../data/site';
+
+  const form = document.getElementById('enquiry-form') as HTMLFormElement;
+  const status = document.getElementById('enq-status')!;
+  const submit = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const interest = document.getElementById('enq-interest') as HTMLSelectElement;
+
+  // Pre-fill from QuickView's "Book a visit".
+  window.addEventListener(INTEREST_EVENT, (e) => {
+    const name = (e as CustomEvent<string>).detail;
+    if ([...interest.options].some((o) => o.value === name)) interest.value = name;
+  });
+
+  const PHONE = /^[6-9]\d{9}$/;
+  const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  type Check = { id: string; test: (v: FormData) => string | null };
+  const checks: Check[] = [
+    { id: 'name', test: (d) => ((String(d.get('name')).trim().length < 2) ? 'Please enter your full name.' : null) },
+    { id: 'phone', test: (d) => (PHONE.test(String(d.get('phone')).replace(/[\s-]/g, '')) ? null : 'Enter a 10-digit mobile number, without +91.') },
+    { id: 'email', test: (d) => { const v = String(d.get('email')).trim(); return !v || EMAIL.test(v) ? null : 'Enter an email address like name@example.com.'; } },
+    { id: 'date', test: (d) => { const v = String(d.get('visitDate')); return !v || v >= new Date().toISOString().slice(0, 10) ? null : 'Choose today or a later date.'; } },
+    { id: 'consent', test: (d) => (d.get('consent') ? null : copy.enquire.consent.replace(/\.$/, '') + ' to continue.') },
+  ];
+
+  function validate(): FormData | null {
+    const data = new FormData(form);
+    let first: HTMLElement | null = null;
+    for (const c of checks) {
+      const input = document.getElementById(`enq-${c.id}`) as HTMLInputElement;
+      const errEl = document.getElementById(`enq-${c.id}-err`)!;
+      const msg = c.test(data);
+      input.setAttribute('aria-invalid', String(!!msg));
+      if (msg) input.setAttribute('aria-describedby', errEl.id);
+      errEl.textContent = msg ?? '';
+      errEl.classList.toggle('hidden', !msg);
+      if (msg && !first) first = input;
+    }
+    if (first) { first.focus(); return null; }
+    return data;
+  }
+
+  // Clear an error as soon as the user fixes it.
+  form.addEventListener('input', (e) => {
+    const t = e.target as HTMLInputElement;
+    const key = t.id?.replace('enq-', '');
+    if (!key || !t.getAttribute('aria-invalid')) return;
+    const c = checks.find((x) => x.id === key);
+    if (!c) return;
+    const msg = c.test(new FormData(form));
+    t.setAttribute('aria-invalid', String(!!msg));
+    const errEl = document.getElementById(`enq-${key}-err`)!;
+    errEl.textContent = msg ?? '';
+    errEl.classList.toggle('hidden', !msg);
+  });
+
+  function summary(d: FormData) {
+    return [
+      `Name: ${d.get('name')}`,
+      `Mobile: +91 ${String(d.get('phone')).replace(/[\s-]/g, '')}`,
+      d.get('email') ? `Email: ${d.get('email')}` : null,
+      `Interested in: ${d.get('interest')}`,
+      d.get('visitDate') ? `Preferred visit: ${d.get('visitDate')}` : null,
+      d.get('message') ? `Message: ${d.get('message')}` : null,
+    ].filter(Boolean).join('\n');
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = validate();
+    if (!data) return;
+    submit.disabled = true;
+    status.textContent = copy.enquire.sending;
+    status.className = 'text-sm text-ink-soft';
+
+    const endpoint = form.dataset.endpoint;
+    try {
+      if (endpoint) {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: data.get('name'),
+            phone: `+91${String(data.get('phone')).replace(/[\s-]/g, '')}`,
+            email: data.get('email') || undefined,
+            interest: data.get('interest'),
+            visitDate: data.get('visitDate') || undefined,
+            message: data.get('message') || undefined,
+            source: 'website-enquiry',
+          }),
+        });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        status.textContent = copy.enquire.success;
+        form.reset();
+      } else {
+        // No endpoint configured: hand the enquiry to WhatsApp instead of sending it anywhere.
+        const text = `${form.dataset.brand} enquiry\n${summary(data)}`;
+        window.open(`https://wa.me/${form.dataset.waNumber}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        status.textContent = copy.enquire.whatsappOpened;
+      }
+      status.className = 'text-sm font-semibold text-ink';
+    } catch {
+      status.textContent = copy.enquire.error;
+      status.className = 'text-sm font-semibold text-danger';
+    } finally {
+      submit.disabled = false;
+    }
+  });
+</script>

@@ -13,6 +13,7 @@
   --color-brass: #b08d57;
   --color-brass-dark: #8a6a3d; /* use for brass text on ivory (AA contrast) */
   --color-muted: #6f685c;
+  --color-danger: #8a2b1f; /* form errors on ivory, AA contrast */
 
   --font-display: "Fraunces Variable", Georgia, serif;
   --font-sans: "Manrope Variable", system-ui, sans-serif;
@@ -38,6 +39,7 @@
 .hero-img { animation: hero-scale 2.4s var(--ease-out-expo) both; }
 .rise { display: block; animation: rise 1.1s var(--ease-out-expo) both; }
 .rise-2 { animation-delay: 0.12s; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 section[id] { scroll-margin-top: 6rem; }
 

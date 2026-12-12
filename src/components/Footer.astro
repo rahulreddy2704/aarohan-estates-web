@@ -1,0 +1,43 @@
+---
+// Footer: large serif wordmark, navigation, contact, concept note, agency credit.
+import { brand, nav, contact, copy } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="mt-32 bg-ink text-ivory md:mt-44">
+  <div class="mx-auto max-w-7xl px-6 pb-10 pt-20 md:px-10">
+    <p class="font-display text-[clamp(3.5rem,13vw,12rem)] leading-[0.85] tracking-[-0.04em]">
+      Aarohan<br /><span class="italic text-brass">Estates</span>
+    </p>
+
+    <div class="mt-16 grid gap-12 border-t border-ivory/15 pt-12 md:grid-cols-3">
+      <nav aria-label="Footer">
+        <p class="eyebrow !text-stone">Explore</p>
+        <ul class="mt-4 space-y-2 text-base">
+          {nav.map((n) => <li><a href={n.href} class="rounded-md hover:text-brass">{n.label}</a></li>)}
+          <li><a href="#enquire" class="rounded-md hover:text-brass">Book a site visit</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <p class="eyebrow !text-stone">Visit</p>
+        <address class="mt-4 space-y-1 not-italic text-base">
+          {contact.address.map((line) => <p>{line}</p>)}
+          <p class="pt-2"><a href={`tel:${contact.phone.replace(/\s/g, '')}`} class="hover:text-brass">{contact.phone}</a></p>
+          <p><a href={`mailto:${contact.email}`} class="hover:text-brass">{contact.email}</a></p>
+        </address>
+      </div>
+
+      <div>
+        <p class="eyebrow !text-stone">About this site</p>
+        <p class="mt-4 text-sm leading-relaxed text-stone">{copy.footer.tagline}</p>
+        <p class="mt-4 text-sm text-stone">{brand.conceptNote}</p>
+        <p class="mt-6 text-sm">
+          {copy.footer.credit}{' '}
+          <a href={brand.agency.url} target="_blank" rel="noopener" class="font-semibold underline decoration-brass underline-offset-4 hover:text-brass">{brand.agency.name}</a>
+        </p>
+      </div>
+    </div>
+
+    <p class="mt-12 text-sm text-stone">© {year} {brand.name}. Concept project.</p>
+  </div>
+</footer>
