@@ -128,3 +128,18 @@ test('EMI calculator shows the reference value for ₹50 lakh at 8.5% for 20 yea
   await page.locator('input[type=number][name=tenure]').fill('20');
   await expect(page.locator('#emi-monthly')).toHaveText('₹43,391');
 });
+
+for (const width of [390, 768, 1024, 1440]) {
+  test(`no horizontal page overflow at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto('/');
+    // Scroll through the pinned neighbourhoods strip so the overflow is measured in its pinned state too.
+    await page.evaluate(() => document.getElementById('neighbourhoods')!.scrollIntoView());
+    await page.waitForTimeout(600);
+    const { scroll, client } = await page.evaluate(() => ({
+      scroll: document.documentElement.scrollWidth,
+      client: document.documentElement.clientWidth,
+    }));
+    expect(scroll).toBe(client);
+  });
+}

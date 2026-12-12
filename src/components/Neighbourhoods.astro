@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import { neighbourhoods, copy } from '../data/site';
 import { photo } from '../lib/images';
 ---
-<section id="neighbourhoods" class="relative">
+<section id="neighbourhoods" class="relative overflow-x-clip">
   <!-- The pinned block must fit one laptop viewport (≈720px tall), so desktop cards use a shorter photo. -->
   <div class="nbhd-pin flex min-h-svh flex-col justify-center gap-8 py-8">
     <div class="flex w-full flex-col gap-4 px-6 md:px-10">
