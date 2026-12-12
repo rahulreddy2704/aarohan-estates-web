@@ -143,3 +143,16 @@ for (const width of [390, 768, 1024, 1440]) {
     expect(scroll).toBe(client);
   });
 }
+
+test('enquiry "Interested in" defaults to General enquiry; Book a visit preselects its property', async ({ page }) => {
+  await page.goto('/');
+  const interest = page.locator('#enq-interest');
+  await expect(interest).toHaveValue('General enquiry');
+  await expect(interest.locator('option').first()).toHaveText('General enquiry');
+
+  await page.getByRole('button', { name: 'The Olive Residence' }).click();
+  await expect(page.locator('#quickview')).toHaveJSProperty('open', true);
+  await page.locator('#qv-body [data-book]').click();
+  await expect(page.locator('#quickview')).toHaveJSProperty('open', false);
+  await expect(interest).toHaveValue('The Olive Residence');
+});
