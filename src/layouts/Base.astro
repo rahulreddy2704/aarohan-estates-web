@@ -1,0 +1,32 @@
+---
+import '../styles/global.css';
+import { brand } from '../data/site';
+
+interface Props { title?: string; description?: string; }
+const {
+  title = `${brand.name} | Homes & investment property in ${brand.city}`,
+  description = `Thoughtfully selected homes, villas and workspaces across ${brand.city}. A concept real estate website by Smanv Info Tech.`,
+} = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f7f4ee" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <!-- TODO (Phase 3): og:image, JSON-LD RealEstateAgent -->
+  </head>
+  <body class="bg-ivory text-ink">
+    <slot />
+    <script>import '../scripts/motion.ts';</script>
+  </body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "_note": "Unsplash photos (free licence, no attribution required). 'source: draft' = used in the original ChatGPT draft. 'source: added' = new pick, not yet checked; run `npm run images` and replace any that fail. Files land in src/assets/images/.",
+  "images": [
+    { "file": "hero-residence.jpg", "id": "1600607687939-ce8a6c25118c", "w": 2400, "source": "draft", "use": "Hero only (do not reuse)", "alt": "Contemporary luxury residence with warm evening lighting" },
+    { "file": "olive-residence.jpg", "id": "1600607687920-4e2a09cf159d", "w": 1400, "source": "draft", "use": "Listing: The Olive Residence", "alt": "Sunlit living room of a modern villa" },
+    { "file": "skyline-residences.jpg", "id": "1600566753086-00f18fb6b3ea", "w": 1400, "source": "draft", "use": "Listing: Skyline Residences", "alt": "Contemporary apartment living room with large windows" },
+    { "file": "workhaus.jpg", "id": "1497366754035-f200968a6e72", "w": 1400, "source": "draft", "use": "Listing: The Workhaus", "alt": "Bright open-plan Grade A office" },
+    { "file": "nbhd-jubilee-hills.jpg", "id": "1511818966892-d7d671e672a2", "w": 1200, "source": "draft", "use": "Neighbourhood: Jubilee Hills", "alt": "Residential architecture with greenery" },
+    { "file": "nbhd-gachibowli.jpg", "id": "1497366811353-6870744d04b2", "w": 1200, "source": "draft", "use": "Neighbourhood: Gachibowli", "alt": "Contemporary office district interior" },
+
+    { "file": "banyan-court.jpg", "id": "1600585154340-be6161a56a0c", "w": 1400, "source": "added", "use": "Listing: Banyan Court villa", "alt": "Modern villa exterior at dusk" },
+    { "file": "lumen-villa.jpg", "id": "1613490493576-7fde63acd811", "w": 1400, "source": "added", "use": "Listing: Lumen Villa", "alt": "Villa with private pool and terrace" },
+    { "file": "aster-heights.jpg", "id": "1545324418-cc1a3fa10c00", "w": 1400, "source": "added", "use": "Listing: Aster Heights apartments", "alt": "Residential tower with balconies" },
+    { "file": "the-terrace.jpg", "id": "1502672260266-1c1ef2d93688", "w": 1400, "source": "added", "use": "Listing: The Terrace apartment", "alt": "Airy apartment interior with natural light" },
+    { "file": "meridian-one.jpg", "id": "1486406146926-c627a92ad1ab", "w": 1400, "source": "added", "use": "Listing: Meridian One office", "alt": "Glass office tower against the sky" },
+    { "file": "courtyard-house.jpg", "id": "1600596542815-ffad4c1539a9", "w": 1400, "source": "added", "use": "Listing: Courtyard House", "alt": "Luxury home exterior with landscaped garden" },
+    { "file": "about-interior.jpg", "id": "1600210492486-724fe5c67fb0", "w": 1600, "source": "added", "use": "About / approach section", "alt": "Warm, minimal living space" },
+    { "file": "nbhd-kokapet.jpg", "id": "1512917774080-9991f1c4c750", "w": 1200, "source": "added", "use": "Neighbourhood: Kokapet", "alt": "New-build white residence" },
+    { "file": "nbhd-banjara-hills.jpg", "id": "1564013799919-ab600027ffc6", "w": 1200, "source": "added", "use": "Neighbourhood: Banjara Hills", "alt": "Elegant family home exterior" },
+    { "file": "nbhd-financial-district.jpg", "id": "1560448204-e02f11c3d0e2", "w": 1200, "source": "added", "use": "Neighbourhood: Financial District", "alt": "High-rise apartment interior with city view" },
+    { "file": "cta-dusk.jpg", "id": "1600047509807-ba8f99d2cdde", "w": 2000, "source": "added", "use": "Final enquiry CTA background", "alt": "Modern home glowing at twilight" },
+    { "file": "gallery-kitchen.jpg", "id": "1600585154526-990dced4db0d", "w": 1400, "source": "added", "use": "Quick-view gallery extra", "alt": "Designer kitchen with island" }
+  ]
+}
