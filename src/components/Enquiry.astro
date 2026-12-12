@@ -34,13 +34,13 @@ const today = new Date().toISOString().slice(0, 10);
       </div>
 
       <div class="rounded-card bg-ivory p-7 text-ink md:p-9">
-        <form id="enquiry-form" novalidate data-endpoint={endpoint} data-wa-number={contact.whatsapp} data-brand={brand.name} class="grid gap-5 sm:grid-cols-2">
-          <div class="sm:col-span-1">
+        <form id="enquiry-form" novalidate data-endpoint={endpoint} data-wa-number={contact.whatsapp} data-brand={brand.name} class="grid gap-5 xl:grid-cols-2">
+          <div class="xl:col-span-1">
             <label for="enq-name" class="text-sm font-semibold">Full name</label>
             <input id="enq-name" name="name" autocomplete="name" required class={field} />
             <p id="enq-name-err" class={err}></p>
           </div>
-          <div class="sm:col-span-1">
+          <div class="xl:col-span-1">
             <label for="enq-phone" class="text-sm font-semibold">Mobile number</label>
             <div class="flex">
               <span class="mt-2 grid place-items-center rounded-l-input border border-r-0 border-ink/15 bg-stone px-3 text-sm font-semibold">+91</span>
@@ -48,34 +48,34 @@ const today = new Date().toISOString().slice(0, 10);
             </div>
             <p id="enq-phone-err" class={err}></p>
           </div>
-          <div class="sm:col-span-2">
+          <div class="xl:col-span-2">
             <label for="enq-email" class="text-sm font-semibold">Email <span class="font-normal text-muted">(optional)</span></label>
             <input id="enq-email" name="email" type="email" autocomplete="email" class={field} />
             <p id="enq-email-err" class={err}></p>
           </div>
-          <div class="sm:col-span-1">
+          <div class="xl:col-span-1">
             <label for="enq-interest" class="text-sm font-semibold">Interested in</label>
             <select id="enq-interest" name="interest" class={field}>
               {interests.map((n) => <option value={n}>{n}</option>)}
             </select>
           </div>
-          <div class="sm:col-span-1">
+          <div class="xl:col-span-1">
             <label for="enq-date" class="text-sm font-semibold">Preferred visit date <span class="font-normal text-muted">(optional)</span></label>
             <input id="enq-date" name="visitDate" type="date" min={today} class={field} />
             <p id="enq-date-err" class={err}></p>
           </div>
-          <div class="sm:col-span-2">
+          <div class="xl:col-span-2">
             <label for="enq-message" class="text-sm font-semibold">Message <span class="font-normal text-muted">(optional)</span></label>
             <textarea id="enq-message" name="message" rows="4" maxlength="500" class={field}></textarea>
           </div>
-          <div class="sm:col-span-2">
+          <div class="xl:col-span-2">
             <label class="flex min-h-11 items-start gap-3 text-sm">
               <input id="enq-consent" name="consent" type="checkbox" required class="mt-1 size-4 accent-brass-dark" />
               <span>{copy.enquire.consent}</span>
             </label>
             <p id="enq-consent-err" class={err}></p>
           </div>
-          <div class="sm:col-span-2 flex flex-wrap items-center gap-4">
+          <div class="xl:col-span-2 flex flex-wrap items-center gap-4">
             <button type="submit" class="rounded-full bg-ink px-7 py-3.5 text-sm font-semibold text-ivory transition-colors hover:bg-brass-dark disabled:opacity-60">{copy.enquire.submit}</button>
             <p id="enq-status" role="status" aria-live="polite" class="text-sm text-ink-soft"></p>
           </div>
