@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+// UI font for body text (the LCP paragraph). Preloaded so text paints without a font swap delay.
+import manropeUrl from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import { brand, contact, listings } from '../data/site';
 
 interface Props { title?: string; description?: string; }
@@ -58,6 +60,7 @@ const jsonLd = {
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="theme-color" content="#f7f4ee" />
     <meta property="og:type" content="website" />

@@ -8,5 +8,7 @@ export default defineConfig({
   site: process.env.PUBLIC_SITE_URL || 'https://aarohan-estates.vercel.app',
   output: 'static',
   integrations: [sitemap()],
+  // One stylesheet inlined into the page: no render-blocking CSS request.
+  build: { inlineStylesheets: 'always' },
   vite: { plugins: [tailwindcss()] },
 });
