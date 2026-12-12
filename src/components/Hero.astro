@@ -1,0 +1,80 @@
+---
+// Full-viewport hero. Search pill publishes filters to the Collection and scrolls there.
+import { Image } from 'astro:assets';
+import { hero, brand } from '../data/site';
+import { photo } from '../lib/images';
+import { locationOptions, typeOptions, budgetOptions } from '../lib/options';
+
+const img = photo('hero-residence.jpg');
+---
+<section id="home" class="relative isolate flex min-h-svh flex-col justify-end overflow-hidden bg-ink text-ivory">
+  <Image
+    src={img.src}
+    alt={img.alt}
+    loading="eager"
+    fetchpriority="high"
+    widths={[800, 1200, 1600, 2400]}
+    sizes="100vw"
+    class="hero-img absolute inset-0 -z-10 h-full w-full object-cover"
+  />
+  <div class="absolute inset-0 -z-10 bg-linear-to-t from-ink via-ink/55 to-ink/20" aria-hidden="true"></div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 pb-10 pt-40 md:px-10">
+    <p class="text-xs font-semibold uppercase tracking-[0.2em] text-stone">{hero.eyebrow}</p>
+    <h1 class="mt-6 font-display text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] tracking-[-0.03em]">
+      <span class="block overflow-hidden pb-1"><span class="rise">{hero.title[0]}</span></span>
+      <span class="block overflow-hidden pb-2"><span class="rise rise-2 italic text-brass">{hero.title[1]}</span></span>
+    </h1>
+    <div class="mt-8 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+      <p class="max-w-xl text-lg leading-relaxed text-stone">{hero.body}</p>
+      <div class="flex flex-wrap gap-3">
+        <a href={hero.primaryCta.href} class="rounded-full bg-ivory px-6 py-3 text-sm font-semibold text-ink transition-colors hover:bg-brass">{hero.primaryCta.label}</a>
+        <a href={hero.secondaryCta.href} class="rounded-full border border-ivory/40 px-6 py-3 text-sm font-semibold text-ivory transition-colors hover:border-ivory">{hero.secondaryCta.label}</a>
+      </div>
+    </div>
+
+    <form id="hero-search" role="search" aria-label="Search homes" class="mt-12 grid gap-2 rounded-[2rem] border border-ivory/20 bg-ink/50 p-2 backdrop-blur-md sm:grid-cols-[1fr_1fr_1fr_auto] sm:rounded-full">
+      <label class="flex flex-col gap-0.5 rounded-full px-5 py-2 hover:bg-ivory/5">
+        <span class="text-xs font-semibold uppercase tracking-widest text-stone">Type</span>
+        <select name="type" class="bg-transparent text-base text-ivory focus-visible:outline-none">
+          {typeOptions.map((o) => <option value={o.value} class="text-ink">{o.label}</option>)}
+        </select>
+      </label>
+      <label class="flex flex-col gap-0.5 rounded-full px-5 py-2 hover:bg-ivory/5">
+        <span class="text-xs font-semibold uppercase tracking-widest text-stone">Location</span>
+        <select name="location" class="bg-transparent text-base text-ivory focus-visible:outline-none">
+          <option value="all" class="text-ink">All of Hyderabad</option>
+          {locationOptions.map((o) => <option value={o.value} class="text-ink">{o.label}</option>)}
+        </select>
+      </label>
+      <label class="flex flex-col gap-0.5 rounded-full px-5 py-2 hover:bg-ivory/5">
+        <span class="text-xs font-semibold uppercase tracking-widest text-stone">Budget</span>
+        <select name="budget" class="bg-transparent text-base text-ivory focus-visible:outline-none">
+          {budgetOptions.map((o) => <option value={o.value} class="text-ink">{o.label}</option>)}
+        </select>
+      </label>
+      <button type="submit" class="rounded-full bg-brass px-8 py-4 text-sm font-semibold text-ink transition-colors hover:bg-ivory">Search</button>
+    </form>
+  </div>
+
+  <p class="absolute bottom-4 left-6 rounded-full border border-ivory/25 px-3 py-1 text-xs text-stone md:left-10">Concept project · {brand.name}</p>
+</section>
+
+<script>
+  import { publishFilter } from '../lib/collection';
+  import { reducedMotion } from '../lib/dom';
+
+  const form = document.getElementById('hero-search') as HTMLFormElement;
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    publishFilter({
+      type: String(data.get('type')),
+      location: String(data.get('location')),
+      budget: String(data.get('budget')),
+    });
+    const target = document.getElementById('collection');
+    target?.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    target?.focus({ preventScroll: true });
+  });
+</script>

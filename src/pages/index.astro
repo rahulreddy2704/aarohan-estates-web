@@ -1,26 +1,11 @@
 ---
-// STARTER PAGE: proves the stack works (tokens, fonts, motion, data).
-// Claude Code replaces this with the real sections, one component per section in src/components/.
 import Base from '../layouts/Base.astro';
-import { brand, hero, statement, stats, listings } from '../data/site';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
 ---
 <Base>
-  <main class="mx-auto max-w-6xl px-6 py-24">
-    <p class="text-xs font-semibold tracking-[0.2em] uppercase text-brass-dark">000 • {hero.eyebrow}</p>
-    <h1 class="mt-6 text-6xl md:text-8xl">{hero.title[0]}<br /><em class="text-brass">{hero.title[1]}</em></h1>
-    <p class="mt-6 max-w-xl text-lg text-muted">{hero.body}</p>
-
-    <p data-reveal-words class="mt-40 font-display text-3xl md:text-5xl leading-tight">{statement}</p>
-
-    <div class="mt-24 grid gap-6 md:grid-cols-3">
-      {stats.map((s) => (
-        <div data-reveal class="rounded-card bg-stone p-8">
-          <p class="font-display text-6xl"><span data-count={s.value}>{s.value}</span>{s.suffix}</p>
-          <p class="mt-2 text-sm text-muted">{s.label}</p>
-        </div>
-      ))}
-    </div>
-
-    <p class="mt-24 text-sm text-muted">{listings.length} listings loaded from src/data/site.ts · {brand.conceptNote}</p>
+  <Nav />
+  <main>
+    <Hero />
   </main>
 </Base>
