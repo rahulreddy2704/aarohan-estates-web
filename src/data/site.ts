@@ -70,7 +70,7 @@ export const copy = {
     general: 'General enquiry',
   },
   notFound: { eyebrow: '404', title: 'This page has moved, or never existed.', body: 'Head back to the homepage to browse the collection or plan a visit.', cta: 'Back to homepage' },
-  footer: { credit: 'Website by', tagline: 'Concept project. Every listing, price, quote and figure on this site is illustrative.' },
+  footer: { credit: 'Website by' },
 };
 
 export const statement =
