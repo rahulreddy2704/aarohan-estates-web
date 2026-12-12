@@ -12,16 +12,16 @@ import { testimonials, copy } from '../data/site';
   </div>
 
   <div id="quotes" role="region" aria-roledescription="carousel" aria-label={copy.testimonials.title} class="mt-14 rounded-panel bg-stone p-8 md:p-16">
-    <ol class="grid">
+    <div class="grid">
       {testimonials.map((t, i) => (
-        <li role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`} data-slide hidden={i !== 0} class="col-start-1 row-start-1 [&:not([hidden])]:animate-[fade-in_0.7s_var(--ease-out-expo)]">
+        <div role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${testimonials.length}`} data-slide hidden={i !== 0} class="col-start-1 row-start-1 [&:not([hidden])]:animate-[fade-in_0.7s_var(--ease-out-expo)]">
           <blockquote>
             <p class="font-display text-3xl leading-snug md:text-5xl md:leading-[1.15]">“{t.quote}”</p>
           </blockquote>
           <p class="mt-10 text-base"><span class="font-semibold">{t.name}</span> <span class="text-muted">· {t.role}</span></p>
-        </li>
+        </div>
       ))}
-    </ol>
+    </div>
 
     <div class="mt-12 flex flex-wrap items-center justify-between gap-4">
       <p class="text-sm text-muted tabular-nums" aria-live="off"><span id="quote-index">1</span> / {testimonials.length}</p>

@@ -12,7 +12,7 @@
   --color-sand: #d8cfbf;
   --color-brass: #b08d57;
   --color-brass-dark: #8a6a3d; /* use for brass text on ivory (AA contrast) */
-  --color-muted: #6f685c;
+  --color-muted: #625c51; /* AA on ivory (6.0:1) and on stone (5.2:1) */
   --color-danger: #8a2b1f; /* form errors on ivory, AA contrast */
 
   --font-display: "Fraunces Variable", Georgia, serif;

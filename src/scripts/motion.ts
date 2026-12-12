@@ -20,8 +20,10 @@ if (!reduce) {
 
   gsap.utils.toArray<HTMLElement>('[data-reveal-words]').forEach((el) => {
     const words = el.textContent!.trim().split(/\s+/);
-    el.innerHTML = words.map((w) => `<span class="inline-block opacity-15">${w}</span>`).join(' ');
-    gsap.to(el.children, { opacity: 1, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    // Words start in the muted tone (AA on ivory) and turn to ink as you scroll. Never below AA contrast.
+    el.innerHTML = words.map((w) => `<span class="inline-block text-muted">${w}</span>`).join(' ');
+    const ink = getComputedStyle(document.documentElement).getPropertyValue('--color-ink').trim();
+    gsap.to(el.children, { color: ink, stagger: 0.05, ease: 'none', scrollTrigger: { trigger: el, start: 'top 80%', end: 'bottom 45%', scrub: true } });
   });
 
   gsap.utils.toArray<HTMLElement>('[data-count]').forEach((el) => {
