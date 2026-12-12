@@ -1,6 +1,7 @@
 # Aarohan Estates — landing page
 
-Concept real estate website (fictional brand, Hyderabad) built by **Smanv Info Tech** as portfolio work.
+**This is a concept project by Smanv Info Tech**, built as portfolio work. The brand (Aarohan Estates, fictional), listings, prices, stats, testimonials and contact details are all illustrative.
+
 Astro 7 + Tailwind 4 + GSAP/Lenis, static output, deployed on Vercel.
 
 ## 1. Open and run (Windows, VS Code)
@@ -37,13 +38,12 @@ Then open Claude Code and paste **Prompt 1** from `PROMPT.md`.
 | `src/scripts/motion.ts` | Smooth scroll + reveal animations |
 | `reference/original-draft/` | The ChatGPT version, for reference only |
 
-## 3. Push to GitHub (your personal account)
+## 3. Publish to GitHub
+
+The repo is already initialised with its history. To create the GitHub repo and push:
 
 ```powershell
-git init
-git add .
-git commit -m "Initial scaffold"
-gh repo create aarohan-estates-web --public --source . --push
+gh repo create RahulReddy2704/aarohan-estates-web --public --source . --remote origin --push
 ```
 
 (No `gh`? Create an empty repo on github.com, then `git remote add origin <url>` and `git push -u origin main`.)
